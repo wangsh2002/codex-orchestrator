@@ -8,6 +8,8 @@
 [![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin%20Ready-0F766E)](#install)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
+![Codex Orchestrator Workflow](./assets/workflow.svg)
+
 ---
 
 ## Why This Exists
@@ -17,15 +19,7 @@ If you use a strong primary coding agent (e.g., **Antigravity / Gemini**, **Clau
 1. **Primary-agent quota burns fast** when it writes boilerplate, debugs multi-file edits, or babysits long-running builds/ML jobs by polling logs.
 2. **Naive `codex exec` delegation is painfully slow** when Codex defaults to `high` reasoning on simple tasks, scans the whole repo unnecessarily, or writes 150-line hash-snapshot scripts just to verify a read-only folder.
 
-**Codex Orchestrator** turns that into a crisp, battle-tested division of labor:
-
-```mermaid
-flowchart LR
-    A["Primary Agent<br/>(Architect & Reviewer)"] -->|"1. Pick Tier + Tight Brief"| B["Local codex exec<br/>(Background + Live Log)"]
-    B -->|"2. Zero-Token Async Wait"| A
-    B -->|"3. Factual summary.md +<br/>Whitelisted JSON"| A
-    A -->|"4. Spot-Check Real Quality<br/>& git diff"| C["Commit / Tag or<br/>codex exec resume"]
-```
+**Codex Orchestrator** turns that into a crisp, battle-tested division of labor.
 
 ### Key Features
 

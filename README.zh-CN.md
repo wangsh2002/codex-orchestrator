@@ -4,6 +4,8 @@
 
 [English README](./README.md)
 
+![Codex Orchestrator Workflow](./assets/workflow.svg)
+
 ---
 
 ## 为什么做这个 Skill？

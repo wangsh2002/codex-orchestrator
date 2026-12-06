@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="archCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+    <linearGradient id="workerCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Dark Card -->
+  <rect x="0" y="0" width="920" height="340" rx="18" fill="url(#canvasBg)"/>
+
+  <!-- Header -->
+  <text x="34" y="40" fill="#F8FAFC" font-size="20" font-weight="700">Codex Orchestrator</text>
+  <text x="236" y="40" fill="#94A3B8" font-size="14">Low-Token Architect  +  4-Tier Fast Local Codex Worker  +  Zero-Polling Live Logs</text>
+
+  <!-- Left Card: Primary Agent -->
+  <rect x="34" y="66" width="250" height="170" rx="14" fill="url(#archCard)" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="54" y="96" fill="#FFFFFF" font-size="16" font-weight="700">Primary Agent</text>
+  <text x="54" y="116" fill="#BFDBFE" font-size="12">Architect &amp; Quality Reviewer</text>
+  <text x="54" y="146" fill="#EFF6FF" font-size="12.5">• Minimal read-only recon</text>
+  <text x="54" y="168" fill="#EFF6FF" font-size="12.5">• Pick 1 of 4 speed tiers</text>
+  <text x="54" y="190" fill="#EFF6FF" font-size="12.5">• Write strict target-file brief</text>
+  <text x="54" y="212" fill="#EFF6FF" font-size="12.5">• Audit real outputs &amp; git diff</text>
+
+  <!-- Center Card: 4-Tier Router -->
+  <rect x="334" y="66" width="252" height="170" rx="14" fill="#0B1220" stroke="#334155" stroke-width="1.5"/>
+  <text x="352" y="94" fill="#F8FAFC" font-size="14" font-weight="700">Dynamic 4-Tier Routing</text>
+
+  <rect x="350" y="106" width="220" height="24" rx="6" fill="#1E293B"/>
+  <text x="360" y="122" fill="#E2E8F0" font-size="11.5" font-weight="600">Direct</text>
+  <text x="415" y="122" fill="#94A3B8" font-size="11">1-command tasks (skip Codex)</text>
+
+  <rect x="350" y="136" width="220" height="24" rx="6" fill="#134E4A"/>
+  <text x="360" y="152" fill="#5EEAD4" font-size="11.5" font-weight="600">low + Fast</text>
+  <text x="435" y="152" fill="#CCFBF1" font-size="11">batch / fixed pipelines</text>
+
+  <rect x="350" y="166" width="220" height="24" rx="6" fill="#1E3A8A"/>
+  <text x="360" y="182" fill="#93C5FD" font-size="11.5" font-weight="600">med + Fast ★</text>
+  <text x="444" y="182" fill="#DBEAFE" font-size="11">default coding workhorse</text>
+
+  <rect x="350" y="196" width="220" height="24" rx="6" fill="#3B1D38"/>
+  <text x="360" y="212" fill="#F9A8D4" font-size="11.5" font-weight="600">high</text>
+  <text x="415" y="212" fill="#FCE7F3" font-size="11">complex core refactors only</text>
+
+  <!-- Right Card: Local Codex Worker -->
+  <rect x="636" y="66" width="250" height="170" rx="14" fill="url(#workerCard)" stroke="#34D399" stroke-width="1.5"/>
+  <text x="656" y="96" fill="#FFFFFF" font-size="16" font-weight="700">Local codex exec</text>
+  <text x="656" y="116" fill="#A7F3D0" font-size="12">Fast Tiered Background Worker</text>
+  <text x="656" y="146" fill="#ECFDF5" font-size="12.5">• service_tier=fast (2x speed)</text>
+  <text x="656" y="168" fill="#ECFDF5" font-size="12.5">• model_verbosity=low</text>
+  <text x="656" y="190" fill="#ECFDF5" font-size="12.5">• Live tail-able log file</text>
+  <text x="656" y="212" fill="#ECFDF5" font-size="12.5">• Factual summary + JSON only</text>
+
+  <!-- Top Flow Arrows -->
+  <line x1="286" y1="138" x2="330" y2="138" stroke="#60A5FA" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <line x1="588" y1="138" x2="632" y2="138" stroke="#60A5FA" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- Bottom Return Loop -->
+  <path d="M 761 238 L 761 278 Q 761 290 749 290 L 171 290 Q 159 290 159 278 L 159 242"
+        fill="none" stroke="#34D399" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrowTeal)"/>
+
+  <!-- Bottom Badges on Return Loop -->
+  <rect x="248" y="272" width="424" height="34" rx="17" fill="#0B1220" stroke="#34D399" stroke-width="1.2"/>
+  <text x="460" y="293" text-anchor="middle" fill="#A7F3D0" font-size="12.5" font-weight="600">
+    Zero-Token Async Wait  →  Factual Handoff  →  Commit or codex exec resume
+  </text>
+
+  <!-- Footer Guardrails Strip -->
+  <text x="460" y="326" text-anchor="middle" fill="#64748B" font-size="11.5">
+    Guardrails: exact target files • git status (no custom tree-hash scripts) • smoke-test paid APIs • no nohup &amp; • no auto-commit
+  </text>
+</svg>
