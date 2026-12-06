@@ -1,0 +1,18 @@
+{
+  "name": "codex-orchestrator",
+  "displayName": "Codex Orchestrator",
+  "version": "1.0.0",
+  "description": "Keep your primary AI agent as a low-token architect and quality reviewer while delegating heavy coding, batch runs, testing, and GPU experiments to local Codex CLI (codex exec) with 4-tier dynamic speed routing, fast mode, and zero-polling live logs.",
+  "author": {
+    "name": "wangsh2002",
+    "url": "https://github.com/wangsh2002"
+  },
+  "homepage": "https://github.com/wangsh2002/codex-orchestrator",
+  "repository": "https://github.com/wangsh2002/codex-orchestrator",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design the refactor plan first, then delegate implementation and unit tests to Codex in the background",
+    "Write a strict task brief and run a low+fast Codex batch job with live log visibility",
+    "Review Codex's factual summary and git diff, then resume Codex for targeted fixes"
+  ]
+}
