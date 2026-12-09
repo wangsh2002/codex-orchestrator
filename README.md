@@ -1,6 +1,6 @@
 # Codex Orchestrator
 
-> **Low-token Architect + Fast Tiered Local Codex Worker** — Let your primary AI agent plan, enforce guardrails, and review real output quality while local `codex exec` handles heavy implementation, batch runs, testing, and long GPU jobs in the background.
+> **Low-Token Architect + Token-Minimal Local Codex Worker** — Let your primary AI agent plan, enforce guardrails, and review real output quality while local `codex exec` handles coding, batch scripts, testing, and GPU experiments at minimum token cost.
 
 [中文文档](./README.zh-CN.md)
 
@@ -14,29 +14,29 @@
 
 ## Why This Exists
 
-If you use a strong primary coding agent (e.g., **Antigravity / Gemini**, **Claude Code**, or **Cursor**) alongside a **local Codex CLI** subscription, two problems show up immediately:
+If you pair a strong primary coding agent (e.g., **Antigravity / Gemini**, **Claude Code**, or **Cursor**) with a **local Codex CLI** subscription, two quota drains show up immediately:
 
-1. **Primary-agent quota burns fast** when it writes boilerplate, debugs multi-file edits, or babysits long-running builds/ML jobs by polling logs.
-2. **Naive `codex exec` delegation is painfully slow** when Codex defaults to `high` reasoning on simple tasks, scans the whole repo unnecessarily, or writes 150-line hash-snapshot scripts just to verify a read-only folder.
+1. **Primary-agent context burns fast** when it self-writes long scripts/refactors (>20 lines) or babysits long builds/ML runs by polling logs.
+2. **Codex quota drains unnecessarily** when it uses `fast` tier (2× quota burn), defaults to `high` reasoning on routine scripts, polls its own background Python workers across 50+ turns, or dumps noisy logs/full-repo scans into stdout.
 
-**Codex Orchestrator** turns that into a crisp, battle-tested division of labor.
+**Codex Orchestrator** turns that into a lean, battle-tested division of labor that cuts token usage on **both** sides without hurting execution quality.
 
 ### Key Features
 
-- **4-Tier Dynamic Effort & Speed Routing** — Automatically picks the fastest safe tier before writing a single line of brief:
+- **5-Mode Cost-Aware Routing (Standard Tier Only — Never `fast` by Default)**:
 
-| Tier | Execution / Flags | When to Use |
+| Mode / Tier | Execution / Flags | When to Use |
 | --- | --- | --- |
-| **Direct (No Codex)** | Primary agent runs directly | 1-command tasks: `git commit/tag`, single CLI/test run, copying a few files, 1–5 line edits |
-| **`low` + Fast** | `-c model_reasoning_effort="low" -c service_tier="fast"` | Multi-step batch pipelines, bulk file staging + manifests, running suites + factual JSON stats |
-| **`medium` + Fast** *(Default)* | `-c model_reasoning_effort="medium" -c service_tier="fast"` | Feature dev, templates, data cleaning/indexing scripts, unit tests, localized fixes |
-| **`high` (Standard)** | `-c model_reasoning_effort="high"` | **Sparingly — complex/high-risk only**: cross-module refactors, multi-GPU training/decoding cores, deep debugging |
+| **Direct (No Codex)** | Primary agent runs directly | 1–3 commands, `≤20`-line hotfixes/config tweaks, running an existing script, `git` ops. **Never** new scripts or `>20`-line edits. |
+| **Write-Then-Run** *(Best for long GPU/API runs)* | Codex (`low`/`medium`, standard tier) writes + 1–2 item smoke test → exits → primary agent runs full script directly | Any multi-minute/multi-hour GPU inference/training or batch API sweep (**0 Codex tokens during the long run**). |
+| **`low` (Standard)** *(Default for scripts/batch)* | `-c model_reasoning_effort="low" -c model_verbosity="low"` | Straightforward scripts, adapters, data prep, test suites, factual summaries. |
+| **`medium` (Standard)** *(Default for coding)* | `-c model_reasoning_effort="medium" -c model_verbosity="low"` | Feature dev, unit tests, localized bug fixes, baseline integrations, non-trivial refactors. |
+| **`high` (Standard)** | `-c model_reasoning_effort="high" -c model_verbosity="low"` | **Sparingly — complex/high-risk only**: cross-module core refactors, complex multi-GPU/decoding cores, deep debugging. |
 
-- **Fast Mode + Low Verbosity Built-In** — Uses `-c service_tier="fast"` (2x speed) on `low`/`medium` and `-c model_verbosity="low"` (plus `--ephemeral` for one-shot batch runs).
-- **Anti-Over-Engineering Guardrails** — Names exact target files, replaces custom full-tree hash scripts with `git status --short`, enforces a strict JSON key whitelist, scopes unit tests to modified modules, and bans detached `nohup &` workers.
-- **Strict Quality Separation** — Codex outputs **purely factual** metrics, exceptions, and artifact paths (no self-congratulatory "looks great" summaries); the primary agent personally audits real outputs and `git diff`.
-- **Cheap Rework via `codex exec resume --last`** — Small follow-up fixes reuse Codex's warm context instead of paying cold-start repo re-reads.
-- **Zero-Token Waiting + Live Log Visibility** — Redirects Codex stdout/stderr to a clickable live log file and waits reactively without polling.
+- **Zero-Token Long Runs & Zero Polling**: Bans multi-turn polling loops inside Codex (`progress`/`tail`/`ps`). Long jobs either use **Write-Then-Run** (0 Codex tokens during execution) or block synchronously in a single shell `wait`.
+- **Primary-Agent Hard Code Ceiling**: Enforces a strict `≤20`-line ceiling on direct primary-agent code edits—no self-coding new scripts or large refactors in a heavy primary context.
+- **Anti-Bloat Context Discipline**: Always passes `-c model_verbosity="low"` + `--ephemeral`, names exact target files in concise briefs (≤40 lines), redirects verbose logs to `.log` files, chains shell commands with `&&`, and forbids unrequested full-tree hash-snapshot scripts.
+- **Strict Quality Separation**: Codex outputs **purely factual** counts, errors, and artifact paths (`summary.md` ≤30 lines, final reply ≤10 lines); the primary agent personally audits real outputs and `git diff`.
 
 ---
 
@@ -57,7 +57,7 @@ agy plugin install https://github.com/wangsh2002/codex-orchestrator.git
 ### Prerequisites
 
 - Local [Codex CLI](https://github.com/openai/codex) installed and authenticated (`codex --version`).
-- A Git workspace is recommended for clean branch isolation (`git status --short`, no auto-commits).
+- A Git workspace is recommended for clean isolation (`git status --short`, no auto-commits).
 
 ---
 
@@ -65,9 +65,9 @@ agy plugin install https://github.com/wangsh2002/codex-orchestrator.git
 
 Once installed, simply ask your primary agent:
 
-- *"Design the migration plan first, then delegate implementation and unit tests to Codex in the background."*
-- *"Run a `low + fast` Codex batch job on these 50 files and export a factual stats JSON for me to review."*
-- *"Review Codex's factual summary and `git diff`; if anything looks off, resume Codex to fix it."*
+- *"Design the migration plan first, then delegate implementation and unit tests to standard-tier Codex in the background."*
+- *"Use Write-Then-Run: have `low`-effort Codex write and smoke-test the batch pipeline, then run the full dataset directly at zero Codex tokens."*
+- *"Review Codex's factual summary and `git diff`; if anything looks off, run a short focused Codex fix."*
 
 ---
 
@@ -81,7 +81,7 @@ codex-orchestrator/
 │   └── codex-orchestrator/
 │       ├── SKILL.md                                # Core orchestration workflow (Agent Skills standard)
 │       └── references/
-│           └── brief_template.md                   # Lean, anti-bloat Codex task brief template
+│           └── brief_template.md                   # Token-minimal Codex task brief template
 ├── README.md
 ├── README.zh-CN.md
 └── LICENSE
